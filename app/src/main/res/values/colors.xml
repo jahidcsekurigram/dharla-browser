@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="river_dark">#071f30</color>
+    <color name="river_surface">#0d2d42</color>
+    <color name="river_border">#1a4a66</color>
+    <color name="river_accent">#1a8fa8</color>
+    <color name="sun_gold">#f9d44a</color>
+    <color name="text_primary">#d8eef5</color>
+    <color name="text_muted">#6a9bb0</color>
+</resources>

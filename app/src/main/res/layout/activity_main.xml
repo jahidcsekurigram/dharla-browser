@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#071f30"
+    android:fitsSystemWindows="false">
+
+    <!-- ═══ TOP BAR ═══ -->
+    <LinearLayout
+        android:id="@+id/topbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#0d2d42"
+        android:elevation="8dp">
+
+        <!-- Row 1: Brand + Tabs + Incognito + Settings -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="12dp"
+            android:paddingEnd="8dp">
+
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:src="@drawable/ic_launcher"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Dharla"
+                android:textColor="#f9d44a"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:layout_marginStart="6dp"
+                android:fontFamily="serif"/>
+
+            <!-- Tab dots -->
+            <LinearLayout
+                android:id="@+id/tab_dots"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginStart="8dp"/>
+
+            <!-- Incognito -->
+            <ImageButton
+                android:id="@+id/btn_incognito"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:src="@drawable/ic_incognito"
+                android:background="@drawable/nav_btn_bg"
+                android:tint="#6a9bb0"
+                android:alpha="0.45"
+                android:padding="7dp"/>
+
+            <!-- Tabs -->
+            <ImageButton
+                android:id="@+id/btn_tabs"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:src="@drawable/ic_tabs"
+                android:background="@drawable/nav_btn_bg"
+                android:tint="#6a9bb0"
+                android:padding="7dp"
+                android:layout_marginStart="2dp"/>
+
+            <!-- Settings -->
+            <ImageButton
+                android:id="@+id/btn_settings"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:src="@drawable/ic_settings"
+                android:background="@drawable/nav_btn_bg"
+                android:tint="#6a9bb0"
+                android:padding="7dp"
+                android:layout_marginStart="2dp"/>
+        </LinearLayout>
+
+        <!-- Row 2: URL Bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp"
+            android:paddingBottom="5dp">
+
+            <!-- Back -->
+            <ImageButton
+                android:id="@+id/btn_back"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:src="@drawable/ic_back"
+                android:background="@drawable/nav_btn_bg"
+                android:tint="#1a8fa8"
+                android:padding="7dp"/>
+
+            <!-- Forward -->
+            <ImageButton
+                android:id="@+id/btn_forward"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:src="@drawable/ic_forward"
+                android:background="@drawable/nav_btn_bg"
+                android:tint="#6a9bb0"
+                android:padding="7dp"
+                android:layout_marginStart="2dp"/>
+
+            <!-- URL Input -->
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="34dp"
+                android:layout_weight="1"
+                android:layout_marginStart="5dp"
+                android:layout_marginEnd="5dp"
+                android:background="@drawable/url_bar_bg">
+
+                <TextView
+                    android:id="@+id/lock_icon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:text="🔒"
+                    android:textSize="11sp"
+                    android:gravity="center_vertical"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="3dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"/>
+
+                <EditText
+                    android:id="@+id/url_bar"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_toEndOf="@id/lock_icon"
+                    android:layout_toStartOf="@+id/btn_voice"
+                    android:hint="Search বা URL..."
+                    android:textColor="#d8eef5"
+                    android:textColorHint="#6a9bb0"
+                    android:textSize="12sp"
+                    android:inputType="textUri"
+                    android:imeOptions="actionGo"
+                    android:background="@null"
+                    android:singleLine="true"
+                    android:fontFamily="monospace"
+                    android:paddingEnd="4dp"/>
+
+                <ImageButton
+                    android:id="@+id/btn_voice"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:src="@drawable/ic_mic"
+                    android:background="@null"
+                    android:tint="#1a8fa8"
+                    android:padding="4dp"
+                    android:layout_marginEnd="4dp"/>
+            </RelativeLayout>
+
+            <!-- Reload -->
+            <ImageButton
+                android:id="@+id/btn_reload"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:src="@drawable/ic_reload"
+                android:background="@drawable/nav_btn_bg"
+                android:tint="#6a9bb0"
+                android:padding="7dp"/>
+
+            <!-- Bookmark -->
+            <ImageButton
+                android:id="@+id/btn_bm"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:src="@drawable/ic_bookmark"
+                android:background="@drawable/nav_btn_bg"
+                android:tint="#6a9bb0"
+                android:padding="7dp"
+                android:layout_marginStart="2dp"/>
+
+        </LinearLayout>
+
+        <!-- Page title -->
+        <TextView
+            android:id="@+id/page_title"
+            android:layout_width="match_parent"
+            android:layout_height="18dp"
+            android:textColor="#6a9bb0"
+            android:textSize="10sp"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="3dp"/>
+
+        <!-- Progress -->
+        <ProgressBar
+            android:id="@+id/progress_bar"
+            style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="3dp"
+            android:progressTint="#1a8fa8"
+            android:secondaryProgressTint="#f9d44a"
+            android:progressBackgroundTint="#1a4a66"
+            android:visibility="gone"
+            android:max="100"/>
+
+        <!-- Suggestion List -->
+        <ListView
+            android:id="@+id/suggest_list"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxHeight="200dp"
+            android:background="#0a2638"
+            android:divider="#1a4a66"
+            android:dividerHeight="0.5dp"
+            android:visibility="gone"
+            android:elevation="10dp"
+            android:scrollbars="none"/>
+
+    </LinearLayout>
+
+    <!-- ═══ WEBVIEW ═══ -->
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipe_refresh"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="152dp"
+        android:layout_marginBottom="62dp">
+
+        <WebView
+            android:id="@+id/webview"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#ffffff"/>
+
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+    <!-- ═══ BOTTOM BAR ═══ -->
+    <LinearLayout
+        android:id="@+id/bottombar"
+        android:layout_width="match_parent"
+        android:layout_height="62dp"
+        android:layout_gravity="bottom"
+        android:orientation="horizontal"
+        android:background="#0d2d42"
+        android:elevation="10dp"
+        android:gravity="center_vertical"
+        android:paddingBottom="4dp">
+
+        <!-- Home -->
+        <ImageButton
+            android:id="@+id/btn_home"
+            style="@style/BottomBtn"
+            android:src="@drawable/ic_home"
+            android:tint="#1a8fa8"/>
+
+        <!-- Find -->
+        <ImageButton
+            android:id="@+id/btn_find"
+            style="@style/BottomBtn"
+            android:src="@drawable/ic_find"
+            android:tint="#6a9bb0"/>
+
+        <!-- QR — Center highlighted -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+            <ImageButton
+                android:id="@+id/btn_qr"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@drawable/ic_qr"
+                android:background="@drawable/qr_btn_bg"
+                android:tint="#ffffff"
+                android:padding="11dp"
+                android:elevation="6dp"/>
+        </LinearLayout>
+
+        <!-- Voice -->
+        <ImageButton
+            android:id="@+id/btn_voice_bottom"
+            style="@style/BottomBtn"
+            android:src="@drawable/ic_mic"
+            android:tint="#6a9bb0"/>
+
+        <!-- Bookmark list -->
+        <ImageButton
+            android:id="@+id/btn_bm_list"
+            style="@style/BottomBtn"
+            android:src="@drawable/ic_bookmark"
+            android:tint="#6a9bb0"/>
+
+    </LinearLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

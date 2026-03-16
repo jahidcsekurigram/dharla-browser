@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<meta name="theme-color" content="#071f30"/>
+<title>Dharla Browser — Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+:root{
+  --bg:#071f30;--surface:rgba(10,38,58,.9);--border:rgba(26,74,102,.5);
+  --river:#1a8fa8;--river2:#0d6b82;--sun:#f9d44a;--green:#1a5c3a;
+  --text:#d8eef5;--muted:#6a9bb0;--card:rgba(13,45,66,.85);
+}
+html,body{
+  min-height:100%;width:100%;
+  background:var(--bg);color:var(--text);
+  font-family:'DM Sans','Noto Sans Bengali',sans-serif;
+  overflow-x:hidden;
+}
+
+/* ── Animated Background ── */
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.sky{position:absolute;inset:0;background:linear-gradient(180deg,#061828 0%,#0a3d5c 50%,#0d6b82 78%,#0a5066 100%)}
+.sun{
+  position:absolute;top:8%;left:50%;transform:translateX(-50%);
+  width:80px;height:80px;border-radius:50%;
+  background:radial-gradient(circle,#fff9c4 0%,#f9d44a 45%,#f4a020 100%);
+  box-shadow:0 0 60px 22px rgba(249,212,74,.4),0 0 120px 50px rgba(244,160,32,.2);
+  animation:sunPulse 4s ease-in-out infinite;
+}
+@keyframes sunPulse{0%,100%{box-shadow:0 0 60px 22px rgba(249,212,74,.4),0 0 120px 50px rgba(244,160,32,.2)}50%{box-shadow:0 0 80px 30px rgba(249,212,74,.5),0 0 150px 65px rgba(244,160,32,.28)}}
+.sun-ray{position:absolute;top:8%;left:50%;transform:translateX(-50%);width:80px;height:80px}
+.sun-ray::before,.sun-ray::after{content:'';position:absolute;inset:-30px;border-radius:50%;border:1px solid rgba(249,212,74,.15);animation:rayExpand 3s ease-out infinite}
+.sun-ray::after{animation-delay:1.5s}
+@keyframes rayExpand{0%{transform:scale(1);opacity:.5}100%{transform:scale(2.5);opacity:0}}
+.hill-l{position:absolute;bottom:20%;left:-6%;width:50%;height:26%;background:radial-gradient(ellipse at center bottom,#1a5c3a 0%,#0d3d25 100%);border-radius:50% 50% 0 0}
+.hill-r{position:absolute;bottom:18%;right:-6%;width:46%;height:24%;background:radial-gradient(ellipse at center bottom,#155033 0%,#0a3020 100%);border-radius:50% 50% 0 0}
+.river{position:absolute;bottom:0;left:0;right:0;height:22%;background:linear-gradient(180deg,#1a8fa8 0%,#0d5e72 100%);overflow:hidden}
+.wave{position:absolute;width:200%;height:48px;background:rgba(255,255,255,.05);border-radius:50%;animation:wv linear infinite}
+.wave:nth-child(1){top:8px;animation-duration:7s}
+.wave:nth-child(2){top:20px;animation-duration:10s;opacity:.5}
+.wave:nth-child(3){top:32px;animation-duration:8s;opacity:.3}
+@keyframes wv{0%{transform:translateX(-50%)}100%{transform:translateX(0)}}
+.refl{position:absolute;bottom:18%;left:50%;transform:translateX(-50%);width:60px;height:80px;background:linear-gradient(180deg,rgba(249,212,74,.3),transparent);filter:blur(8px);border-radius:50%;animation:reflWave 3s ease-in-out infinite}
+@keyframes reflWave{0%,100%{opacity:.5;transform:translateX(-50%) scaleX(1)}50%{opacity:.8;transform:translateX(-50%) scaleX(1.4)}}
+
+/* Stars */
+.stars{position:absolute;inset:0}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* ── Main Content ── */
+.wrap{position:relative;z-index:2;padding:20px 16px 100px;max-width:520px;margin:0 auto}
+
+/* Logo */
+.logo{display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px 0 20px;animation:fadeDown .5s ease}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:translateY(0)}}
+.logo h1{font-family:'Cinzel',serif;font-size:30px;font-weight:700;background:linear-gradient(90deg,var(--sun),#7de8ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:.05em;line-height:1}
+.logo .bn{font-family:'Noto Sans Bengali',sans-serif;font-size:16px;color:#a0d8e8;margin-top:2px}
+.logo p{font-size:11px;color:var(--muted);text-align:center;margin-top:2px}
+
+/* Search */
+.search{display:flex;align-items:center;gap:8px;background:rgba(10,38,58,.92);border:1.5px solid rgba(26,143,168,.4);border-radius:28px;padding:0 8px 0 16px;height:52px;margin-bottom:22px;transition:border-color .2s,box-shadow .2s;animation:fadeUp .5s ease .1s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.search:focus-within{border-color:var(--river);box-shadow:0 0 0 3px rgba(26,143,168,.18)}
+.search input{flex:1;background:none;border:none;outline:none;color:var(--text);font-size:14px;font-family:inherit}
+.search input::placeholder{color:var(--muted)}
+.search button{width:38px;height:38px;border:none;border-radius:50%;background:linear-gradient(135deg,var(--river2),var(--river));color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:opacity .15s}
+.search button:active{opacity:.75}
+
+/* Section */
+.sec{margin-bottom:20px;animation:fadeUp .5s ease both}
+.sec:nth-child(3){animation-delay:.15s}
+.sec:nth-child(4){animation-delay:.22s}
+.sec:nth-child(5){animation-delay:.29s}
+.sec-title{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px;padding-left:2px}
+.sec-title::after{content:'';flex:1;height:1px;background:rgba(26,74,102,.5)}
+
+/* App Grid */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.grid.grid-3{grid-template-columns:repeat(3,1fr)}
+
+/* App Card */
+.app{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;padding:10px 6px 8px;border-radius:16px;border:1px solid transparent;transition:background .15s,border-color .15s,transform .12s;text-decoration:none}
+.app:active{background:rgba(26,143,168,.12);border-color:rgba(26,143,168,.3);transform:scale(.96)}
+.app-ic{
+  width:56px;height:56px;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;font-weight:700;
+  border:1.5px solid rgba(26,74,102,.5);
+  background:rgba(10,38,58,.9);
+  position:relative;overflow:hidden;
+  transition:border-color .2s;
+}
+.app:active .app-ic{border-color:var(--river)}
+.app-ic::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.06),transparent)}
+.app-name{font-size:10px;color:var(--muted);text-align:center;line-height:1.3;word-break:break-all}
+.app-name.bn{font-family:'Noto Sans Bengali',sans-serif;font-size:11px}
+
+/* Icon colors */
+.ic-eup{background:linear-gradient(135deg,#0d5e72,#1a3d5c) !important;color:#f9d44a}
+.ic-port{background:linear-gradient(135deg,#1a3d5c,#0d2d42) !important;color:#7de8ff}
+.ic-app{background:linear-gradient(135deg,#1a5c3a,#0d3d25) !important;color:#4ade80}
+.ic-age{background:linear-gradient(135deg,#5c1a3a,#3d0d25) !important;color:#f472b6}
+.ic-web{background:linear-gradient(135deg,#3a1a5c,#250d3d) !important;color:#c084fc}
+.ic-g{background:linear-gradient(135deg,#1a3a8f,#0d2060) !important;color:#93c5fd}
+.ic-yt{background:linear-gradient(135deg,#8f1a1a,#600d0d) !important;color:#fca5a5}
+.ic-fb{background:linear-gradient(135deg,#1a2e8f,#0d1e60) !important;color:#93c5fd}
+.ic-gh{background:linear-gradient(135deg,#1a1a2e,#0d0d20) !important;color:#e2e8f0}
+.ic-wiki{background:linear-gradient(135deg,#0d3d5c,#062030) !important;color:#7de8ff}
+.ic-pa{background:linear-gradient(135deg,#006a4e,#003d2e) !important;color:#6ee7b7}
+.ic-dhaka{background:linear-gradient(135deg,#8f3a1a,#60200d) !important;color:#fdba74}
+
+/* Featured card */
+.feat{
+  display:flex;align-items:center;gap:14px;
+  background:var(--card);border:1.5px solid rgba(26,143,168,.25);
+  border-radius:18px;padding:14px 16px;margin-bottom:12px;
+  cursor:pointer;transition:border-color .2s,background .15s;
+  text-decoration:none;
+}
+.feat:active{border-color:var(--river);background:rgba(13,107,130,.15)}
+.feat-ic{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.feat-info{flex:1;min-width:0}
+.feat-title{font-size:14px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feat-url{font-size:10px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:monospace}
+.feat-badge{font-size:9px;background:rgba(26,143,168,.2);color:var(--river);border:1px solid rgba(26,143,168,.3);border-radius:20px;padding:2px 8px;margin-top:4px;display:inline-block}
+.feat-arrow{color:var(--muted);font-size:18px;flex-shrink:0}
+</style>
+</head>
+<body>
+
+<!-- Background -->
+<div class="bg">
+  <div class="sky"></div>
+  <div class="stars" id="stars"></div>
+  <div class="sun"></div>
+  <div class="sun-ray"></div>
+  <div class="refl"></div>
+  <div class="hill-l"></div>
+  <div class="hill-r"></div>
+  <div class="river">
+    <div class="wave"></div>
+    <div class="wave"></div>
+    <div class="wave"></div>
+  </div>
+</div>
+
+<!-- Content -->
+<div class="wrap">
+
+  <!-- Logo -->
+  <div class="logo">
+    <svg width="62" height="62" viewBox="0 0 100 100">
+      <defs>
+        <linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0a3d5c"/><stop offset="100%" stop-color="#1a6b8a"/></linearGradient>
+        <linearGradient id="w1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1a8fa8"/><stop offset="100%" stop-color="#0d6b82"/></linearGradient>
+        <linearGradient id="u1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f9d44a"/><stop offset="100%" stop-color="#f4a020"/></linearGradient>
+      </defs>
+      <rect width="100" height="100" rx="22" fill="url(#s1)"/>
+      <circle cx="50" cy="30" r="13" fill="url(#u1)"/>
+      <line x1="50" y1="12" x2="50" y2="6" stroke="#f9d44a" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="66" y1="18" x2="70" y2="14" stroke="#f9d44a" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="34" y1="18" x2="30" y2="14" stroke="#f9d44a" stroke-width="2.2" stroke-linecap="round"/>
+      <ellipse cx="18" cy="68" rx="22" ry="14" fill="#1a5c3a"/>
+      <ellipse cx="82" cy="70" rx="22" ry="14" fill="#1a5c3a"/>
+      <path d="M0 58 Q25 52 50 58 Q75 64 100 58 L100 100 L0 100 Z" fill="url(#w1)" opacity=".92"/>
+      <path d="M10 65 Q20 62 30 65 Q40 68 50 65 Q60 62 70 65 Q80 68 90 65" fill="none" stroke="#7de8ff" stroke-width="1.3" stroke-linecap="round" opacity=".45"/>
+      <ellipse cx="50" cy="62" rx="7" ry="2.5" fill="#f9d44a" opacity=".35"/>
+      <path d="M38 61 Q50 57 62 61 L60 65 Q50 67 40 65 Z" fill="#0a2a3a" opacity=".85"/>
+      <line x1="50" y1="57" x2="50" y2="48" stroke="#0a2a3a" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M50 48 L58 54 L50 56 Z" fill="#e05c20" opacity=".9"/>
+    </svg>
+    <h1>DHARLA</h1>
+    <div class="bn">ধরলা ব্রাউজার</div>
+    <p>ধরলা নদীর অনুপ্রেরণায় — Fast · Private · Beautiful</p>
+  </div>
+
+  <!-- Search -->
+  <div class="search">
+    <input type="text" id="q" placeholder="Search বা URL লিখুন..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+    <button onclick="doSearch()">🔍</button>
+  </div>
+
+  <!-- ── My Apps (Featured) ── -->
+  <div class="sec">
+    <div class="sec-title">🌊 আমার অ্যাপস</div>
+
+    <a class="feat" onclick="go('https://e-upcertificate.great-site.net/')">
+      <div class="feat-ic ic-eup">📜</div>
+      <div class="feat-info">
+        <div class="feat-title">e-UP Certificate System</div>
+        <div class="feat-url">e-upcertificate.great-site.net</div>
+        <div class="feat-badge">ইউনিয়ন পরিষদ সার্টিফিকেট</div>
+      </div>
+      <div class="feat-arrow">›</div>
+    </a>
+
+    <a class="feat" onclick="go('https://jahidcse.vercel.app/')">
+      <div class="feat-ic ic-web">🌐</div>
+      <div class="feat-info">
+        <div class="feat-title">Jahid CSE — Website</div>
+        <div class="feat-url">jahidcse.vercel.app</div>
+        <div class="feat-badge">Official Website</div>
+      </div>
+      <div class="feat-arrow">›</div>
+    </a>
+
+    <a class="feat" onclick="go('https://jahidcsekurigram.github.io/portfolio/')">
+      <div class="feat-ic ic-port">👤</div>
+      <div class="feat-info">
+        <div class="feat-title">Portfolio</div>
+        <div class="feat-url">jahidcsekurigram.github.io/portfolio</div>
+        <div class="feat-badge">Developer Portfolio</div>
+      </div>
+      <div class="feat-arrow">›</div>
+    </a>
+
+    <a class="feat" onclick="go('https://jahidcsekurigram.github.io/app/')">
+      <div class="feat-ic ic-app">📱</div>
+      <div class="feat-info">
+        <div class="feat-title">App Collection</div>
+        <div class="feat-url">jahidcsekurigram.github.io/app</div>
+        <div class="feat-badge">সব অ্যাপস একসাথে</div>
+      </div>
+      <div class="feat-arrow">›</div>
+    </a>
+
+    <a class="feat" onclick="go('https://jahidcsekurigram.github.io/app/age-calculator/index2.html')">
+      <div class="feat-ic ic-age">🎂</div>
+      <div class="feat-info">
+        <div class="feat-title">Age Calculator</div>
+        <div class="feat-url">github.io/.../age-calculator</div>
+        <div class="feat-badge">বয়স ক্যালকুলেটর</div>
+      </div>
+      <div class="feat-arrow">›</div>
+    </a>
+
+  </div>
+
+  <!-- ── Quick Links ── -->
+  <div class="sec">
+    <div class="sec-title">⚡ Quick Links</div>
+    <div class="grid">
+      <div class="app" onclick="go('https://google.com')">
+        <div class="app-ic ic-g">G</div>
+        <div class="app-name">Google</div>
+      </div>
+      <div class="app" onclick="go('https://youtube.com')">
+        <div class="app-ic ic-yt">▶</div>
+        <div class="app-name">YouTube</div>
+      </div>
+      <div class="app" onclick="go('https://facebook.com')">
+        <div class="app-ic ic-fb">f</div>
+        <div class="app-name">Facebook</div>
+      </div>
+      <div class="app" onclick="go('https://github.com')">
+        <div class="app-ic ic-gh">⌥</div>
+        <div class="app-name">GitHub</div>
+      </div>
+      <div class="app" onclick="go('https://wikipedia.org')">
+        <div class="app-ic ic-wiki">W</div>
+        <div class="app-name">Wikipedia</div>
+      </div>
+      <div class="app" onclick="go('https://prothomalo.com')">
+        <div class="app-ic ic-pa">প</div>
+        <div class="app-name bn">প্রথম আলো</div>
+      </div>
+      <div class="app" onclick="go('https://www.bd.com')">
+        <div class="app-ic ic-dhaka">🇧🇩</div>
+        <div class="app-name">Bangladesh</div>
+      </div>
+      <div class="app" onclick="go('https://chat.openai.com')">
+        <div class="app-ic" style="background:linear-gradient(135deg,#1a3a2e,#0d2018)!important;color:#4ade80">AI</div>
+        <div class="app-name">ChatGPT</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /wrap -->
+
+<script>
+// Generate stars
+(function(){
+  const s = document.getElementById('stars');
+  for(let i=0;i<130;i++){
+    const d = document.createElement('div');
+    d.className = 'star';
+    const sz = Math.random()*2+0.5;
+    d.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random()*55}%;left:${Math.random()*100}%;animation-delay:${Math.random()*4}s;animation-duration:${2+Math.random()*3}s`;
+    s.appendChild(d);
+  }
+})();
+
+function sanitize(v){
+  v = v.trim();
+  if(!v) return '';
+  if(/^https?:\/\//i.test(v)) return v;
+  if(/^[\w.-]+\.[a-z]{2,}/i.test(v) && !v.includes(' ')) return 'https://'+v;
+  return 'https://www.google.com/search?q='+encodeURIComponent(v);
+}
+function go(url){ window.location.href = url; }
+function doSearch(){
+  const url = sanitize(document.getElementById('q').value);
+  if(url) go(url);
+}
+document.getElementById('q').addEventListener('keydown', e => {
+  if(e.key==='Enter'||e.keyCode===13) doSearch();
+});
+</script>
+</body>
+</html>
